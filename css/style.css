@@ -1307,3 +1307,186 @@ button:focus-visible,.btn:focus-visible,.seg button:focus-visible{
 
   .mock{max-width:105mm}
 }
+
+#toc {
+  padding-left: 3%;
+  padding-right: 3%;
+}
+
+#toc h2 {
+  margin-bottom: 75px;
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 48px 28px;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0;
+  justify-items: center;
+  align-items: center;
+}
+
+.pick {
+  position: relative;
+  width: 100%;
+  max-width: 265px;
+  aspect-ratio: 216 / 260;
+  transition: transform .35s ease, filter .35s ease;
+}
+
+/* Нижний ряд — шахматное смещение */
+.pick:nth-child(n+5) {
+  transform: translateX(calc(50% + 14px));
+}
+
+.pick:nth-child(n+5):hover {
+  transform: translateX(calc(50% + 14px)) translateY(-13px) scale(1.035);
+}
+
+/* Форма */
+.pick > svg:not(.pick-icon) {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: var(--pick-color);
+  transition: fill .35s ease;
+}
+
+/* Компоновка содержимого */
+.pick-content {
+  position: absolute;
+  inset: 12% 13% 13%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  color: #0B1F2B;
+}
+
+/* Иконка */
+.pick .pick-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  margin-top: 3%;
+  margin-bottom: 9px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Заголовок */
+.pick strong {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 7px;
+  font-family: Unbounded, sans-serif;
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Номер страницы */
+.pick small {
+  position: absolute;
+  bottom: 5%;
+  left: 0;
+  width: 100%;
+  font-family: Manrope, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  opacity: .8;
+}
+
+/* Hover */
+.pick:hover,
+.pick:focus-visible {
+  filter: drop-shadow(0 16px 14px #0005);
+}
+
+.pick:hover > svg:not(.pick-icon),
+.pick:focus-visible > svg:not(.pick-icon) {
+  fill: var(--pick-hover);
+}
+
+/* Планшет */
+@media(max-width: 900px) {
+  .picks {
+    max-width: 680px;
+    gap: 38px 25px;
+  }
+
+  .pick {
+    max-width: 280px;
+  }
+
+  .pick:nth-child(n+5) {
+    transform: translateX(calc(50% + 12px));
+  }
+
+  .pick:nth-child(n+5):hover {
+    transform: translateX(calc(50% + 12px)) translateY(-10px) scale(1.025);
+  }
+
+  .pick strong {
+    font-size: clamp(12px, 2vw, 15px);
+  }
+}
+
+/* Телефон */
+@media(max-width: 560px) {
+  #toc {
+    padding: 55px 5%;
+  }
+
+  #toc h2 {
+    margin-bottom: 45px;
+  }
+
+  .picks {
+    max-width: 430px;
+    gap: 30px 16px;
+  }
+
+  .pick {
+    max-width: 205px;
+  }
+
+  .pick:nth-child(n+5) {
+    transform: translateX(calc(50% + 8px));
+  }
+
+  .pick:nth-child(n+5):hover {
+    transform: translateX(calc(50% + 8px)) translateY(-7px);
+  }
+
+  .pick-content {
+    inset: 11% 11% 13%;
+  }
+
+  .pick .pick-icon {
+    width: 25px;
+    height: 25px;
+    margin-bottom: 7px;
+  }
+
+  .pick strong {
+    font-size: clamp(10px, 2.5vw, 13px);
+    padding: 0 5px;
+  }
+
+  .pick small {
+    font-size: 9px;
+  }
+}
+
