@@ -22,7 +22,7 @@ const sw=id=>`<div class="sw">${PAL[id].slice(1).map((h,i)=>`<button data-copy="
 const block=(t,h)=>`<section class="rv"><h2>${t}</h2>${h}</section>`;
 const list=a=>`<div class="grid">${a.map(([t,d])=>`<article class="tile"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>`;
 const ICONS={
-'Бас-гитара':'M12 12l8-8M18 2l4 4M12 9C8 9 9 12 6 12S2 17 5 20s8 1 8-2 3-2 2-6M6 16l3 3',
+'Гитары':'M12 12l8-8M18 2l4 4M12 9C8 9 9 12 6 12S2 17 5 20s8 1 8-2 3-2 2-6M6 16l3 3',
 'Барабаны':'M4 10c0-4 16-4 16 0s-16 4-16 0v7c0 4 16 4 16 0v-7M3 3l7 6M21 3l-7 6',
 'Клавиши':'M3 6h18v12H3zM9 6v12M15 6v12M7.5 6v6h3V6M13.5 6v6h3V6',
 'Наушники':'M4 15v-3a8 8 0 0116 0v3M4 14h4v7H4zM16 14h4v7h-4z',
