@@ -399,3 +399,19 @@ html{scroll-snap-type:y proximity}
   }
 }
 
+#toc .pick .pick-icon {
+  display: block;
+  width: 43px;
+  height: 43px;
+  color: #0B1F2B;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+
+#toc .pick .pick-content {
+  gap: 14px;
+}
+
+#toc .pick .pick-content strong {
+  font-size: clamp(14px, 1.4vw, 18px);
+}
