@@ -75,7 +75,18 @@ constructor:()=>`<div class="build"><div class="panel">${tools()}${keys()}<b>П�
 };
 
 const PICK_COLORS=['#8C7BF6','#14A3A3','#E6E9F2','#A99BEF','#65BDB7','#C8D2E8','#14A3A3','#8C7BF6'];
-const PICK_ICONS=['Звук','Медиатор','Струны','Эквалайзер','Барабаны','Клавиши','Микрофон','Наушники'];
+
+const PICK_ICONS = [
+  '<path d="M2 12h4l3-7 4 14 3-10 2 3h4"/>',
+  '<path d="M12 22C8 16 4 11 4 7a8 8 0 0 1 16 0c0 4-4 9-8 15Z"/>',
+  '<path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="19" r="2"/>',
+  '<circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h8M6 8v8M18 8v8M8 18h8"/>',
+  '<path d="M4 8c0-3 16-3 16 0v9c0 3-16 3-16 0Z"/><path d="M4 8l8 5 8-5M8 3l-3-2M16 3l3-2"/>',
+  '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 6v7h3V6m4 0v7h3V6M9 13v6m6-6v6"/>',
+  '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+  '<path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 12h4v8H6a2 2 0 0 1-2-2Zm16 0h-4v8h2a2 2 0 0 0 2-2Z"/>'
+];
+
 const shuffledPickColors=[...PICK_COLORS];
 
 for(let i=shuffledPickColors.length-1;i>0;i--){
@@ -86,16 +97,17 @@ for(let i=shuffledPickColors.length-1;i>0;i--){
 const picks=`<nav class="picks" aria-label="Содержание">${SEC.map(([,n],i)=>{
  const color=shuffledPickColors[i];
  const hover=color==='#14A3A3'?'#8C7BF6':'#14A3A3';
- const icon=ICONS[PICK_ICONS[i]];
  return `<a class="pick" href="${href(i)}" style="--pick-color:${color};--pick-hover:${hover}" aria-label="${esc(n)}, раздел ${i+1}">
  <svg class="pick-shape" viewBox="0 0 216 260" aria-hidden="true">
  <path d="M108 0C140 0 165 12 185 24c20 14 31 32 31 52 0 10-2 18-6 27-24 58-52 98-99 155q-3 3-6 0C58 201 30 161 6 103 2 94 0 86 0 76c0-20 11-38 31-52C51 12 76 0 108 0z"/>
  </svg>
  <span class="pick-content">
- <svg class="pick-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg>
- <strong>${esc(n)}</strong>
- <small>${String(i+1).padStart(2,'0')}</small>
+<svg class="pick-icon" viewBox="0 0 24 24" aria-hidden="true">
+${PICK_ICONS[i]}
+</svg>
+<strong>${esc(n)}</strong>
  </span>
+ <small class="pick-number">${String(i+1).padStart(2,'0')}</small>
  </a>`;
 }).join('')}</nav>`;
 
