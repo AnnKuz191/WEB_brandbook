@@ -37,11 +37,8 @@ const ICONS={
 'Струны':'M5 2v20M9 2v20M13 2v20M17 2v20M21 2v20'
 };
 
-const svg=c=>`<svg viewBox="0 0 200 100" class="art" aria-hidden="true">${c}</svg>`;
-const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-
+const svg=c=>`<svg viewBox="0 0 200 100" class="art" aria-hidden="true">${c}</svg>`,rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const tools=()=>`<label>Название<input data-in="name" maxlength="24" value="${esc(S.name)}"></label><label>Слоган<input data-in="slogan" maxlength="70" value="${esc(S.slogan)}"></label><label>Шрифт заголовков<select data-in="font">${['Unbounded','Manrope'].map(f=>`<option ${S.font===f?'selected':''}>${f}</option>`).join('')}</select></label><label>Размер текста<input type="range" min="70" max="130" data-in="size" value="${S.size}"></label><label>Насыщенность<input type="range" min="300" max="800" step="100" data-in="weight" value="${S.weight}"></label>`;
-
 const rules='<ul><li>Вокруг логотипа оставляйте поле не меньше половины высоты знака.</li><li>Минимальная ширина: горизонтальный логотип 120 px (30 мм), знак 24 px (8 мм).</li><li>Не растягивайте, не поворачивайте и не перекрашивайте логотип в несколько цветов.</li><li>Unbounded — для заголовков, Manrope — для текста.</li></ul>';
 
 const R={
@@ -74,224 +71,125 @@ constructor:()=>`<div class="build"><div class="panel">${tools()}${keys()}<b>П�
 'final-brandbook':()=>`<button class="btn noprint" onclick="print()">Сохранить брендбук в PDF</button>`+block(esc(S.name),`<p class="lead">${esc(S.slogan)}</p><p>Магазин музыкальных инструментов и оборудования для тех, кто учится, играет, выступает и записывается. Аудитория 16–35 лет.</p>`)+block('Логотип',`<div class="stage brandbook-logo-row"><div class="logo-sample logo-sample-horizontal">${lg('h')}<small>Горизонтальный</small></div><div class="logo-sample logo-sample-vertical">${lg('v')}<small>Вертикальный</small></div><div class="logo-sample logo-sample-symbol">${lg('m')}<small>Знак</small></div></div>`)+block('Палитра '+PAL[S.palette][0],sw(S.palette))+block('Шрифты',`<p>Заголовки макетов: ${esc(S.font)}, насыщенность ${S.weight}, масштаб ${S.size}%. Основной текст: Manrope.</p>`)+block('Правила',rules)+block('Постер, композиция '+S.poster.toUpperCase(),poster())+block('Карточка, композиция '+S.card.toUpperCase(),card())
 };
 
-const PICK_COLORS=['#B7A8F2','#14A3A3','#69BFB6','#D5DDED','#8C7BF6','#20A7A5','#B7A8F2','#8C7BF6'];
+/* ===== СОДЕРЖАНИЕ: МЕДИАТОРЫ SONORA ===== */
 
-const PICK_ICONS=[
-'<path d="M3 12h3l3-7 4 14 3-10 2 3h3"/>',
-'<path d="M12 22s8-8.2 8-13a8 8 0 1 0-16 0c0 4.8 8 13 8 13Z"/><circle cx="12" cy="9" r="2.5"/>',
-'<path d="M5 3v18M9 3v18M13 3v18M17 3v18M21 3v18"/>',
-'<path d="M4 20V9M9 20V4M14 20v-8M19 20V7M2 20h20"/>',
-'<path d="M4 7c0-2 16-2 16 0v9c0 2-16 2-16 0Z"/><path d="M4 7l8 5 8-5M8 16v3m8-3v3"/>',
-'<rect x="3" y="7" width="18" height="12" rx="1"/><path d="M7 7v7h3V7m4 0v7h3V7m-7 7v5m4-5v5"/>',
-'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/>',
-'<path d="M3 13v-2a9 9 0 0 1 18 0v2"/><path d="M3 12h4v8H5a2 2 0 0 1-2-2Zm18 0h-4v8h2a2 2 0 0 0 2-2Z"/>'
+// Фирменные цвета Sonora. Цвета перемешиваются без ритмического порядка.
+const PICK_COLORS = [
+  '#14A3A3', '#8C7BF6', '#E6E9F2', '#14A3A3',
+  '#8C7BF6', '#E6E9F2', '#14A3A3', '#8C7BF6'
 ];
 
-const picks=`<nav class="picks" aria-label="Содержание">${SEC.map(([,n],i)=>{
- const color=PICK_COLORS[i];
- const hover=i%2===0?'#14A3A3':'#8C7BF6';
- return `<a class="pick" href="${href(i)}" style="--pick-color:${color};--pick-hover:${hover}" aria-label="${esc(n)}, раздел ${String(i+1).padStart(2,'0')}">
- <svg class="pick-shape" viewBox="0 0 216 260" aria-hidden="true">
- <path d="M108 0C140 0 165 12 185 24c20 14 31 32 31 52 0 10-2 18-6 27-24 58-52 98-99 155q-3 3-6 0C58 201 30 161 6 103 2 94 0 86 0 76c0-20 11-38 31-52C51 12 76 0 108 0z"/>
- </svg>
- <span class="pick-content">
- <svg class="pick-icon" viewBox="0 0 24 24" aria-hidden="true">${PICK_ICONS[i]}</svg>
- <strong>${esc(n)}</strong>
- </span>
- <small class="pick-number">${String(i+1).padStart(2,'0')}</small>
- </a>`;
-}).join('')}</nav>`;
+const shuffledPickColors = [...PICK_COLORS];
 
-let stringAudio=null,soundEnabled=false;
+for (let i = shuffledPickColors.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [shuffledPickColors[i], shuffledPickColors[j]] =
+    [shuffledPickColors[j], shuffledPickColors[i]];
+}
+
+// Используются иконки из уже существующего объекта ICONS.
+const PICK_ICONS = [
+  'Звук',
+  'Медиатор',
+  'Струны',
+  'Эквалайзер',
+  'Барабаны',
+  'Клавиши',
+  'Микрофон',
+  'Наушники'
+];
+
+const picks = `<nav class="picks" aria-label="Содержание">
+  ${SEC.map(([, name], i) => {
+    const color = shuffledPickColors[i];
+    const hover = color === '#14A3A3' ? '#8C7BF6' : '#14A3A3';
+    const icon = PICK_ICONS[i];
+
+    return `
+      <a
+        class="pick"
+        href="${href(i)}"
+        style="--pick-color:${color};--pick-hover:${hover}"
+        aria-label="${esc(name)}, страница ${i + 1}"
+      >
+        <svg viewBox="0 0 216 260" aria-hidden="true" focusable="false">
+          <path d="M108 0C140 0 165 12 185 24c20 14 31 32 31 52 0 10-2 18-6 27-24 58-52 98-99 155q-3 3-6 0C58 201 30 161 6 103 2 94 0 86 0 76c0-20 11-38 31-52C51 12 76 0 108 0z"/>
+        </svg>
+
+        <span class="pick-content">
+          <svg class="pick-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="${ICONS[icon]}"/>
+          </svg>
+
+          <strong>${esc(name)}</strong>
+          <small>${String(i + 1).padStart(2, '0')}</small>
+        </span>
+      </a>`;
+  }).join('')}
+</nav>`;
+
+let stringAudio=null, soundEnabled=false;
 
 function initStrings(){
- const svg=$('.strings'),toggle=$('.sound-toggle');
+ const svg=$('.strings'), toggle=$('.sound-toggle');
  if(!svg||!toggle)return;
  const paths=$$('path[data-string]',svg);
  let lastPluck=0;
- const audioReady=()=>{
-  if(!stringAudio){
-   const AC=window.AudioContext||window.webkitAudioContext;
-   if(AC)stringAudio=new AC();
-  }
-  if(stringAudio?.state==='suspended')stringAudio.resume();
- };
- const playTone=index=>{
-  if(!soundEnabled||!stringAudio)return;
-  const now=stringAudio.currentTime,osc=stringAudio.createOscillator(),gain=stringAudio.createGain();
-  const notes=[196,220,246.94,293.66,329.63,392];
-  osc.type='triangle';
-  osc.frequency.setValueAtTime(notes[index]||246.94,now);
-  gain.gain.setValueAtTime(.0001,now);
-  gain.gain.exponentialRampToValueAtTime(.12,now+.008);
-  gain.gain.exponentialRampToValueAtTime(.0001,now+.75);
-  osc.connect(gain);
-  gain.connect(stringAudio.destination);
-  osc.start(now);
-  osc.stop(now+.78);
+ const audioReady=()=>{if(!stringAudio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)stringAudio=new AC()}if(stringAudio?.state==='suspended')stringAudio.resume()};
+ const playTone=(index)=>{
+   if(!soundEnabled||!stringAudio)return;
+   const now=stringAudio.currentTime,osc=stringAudio.createOscillator(),gain=stringAudio.createGain();
+   const notes=[196,220,246.94,293.66,329.63,392];
+   osc.type='triangle';osc.frequency.setValueAtTime(notes[index]||246.94,now);
+   gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.75);
+   osc.connect(gain);gain.connect(stringAudio.destination);osc.start(now);osc.stop(now+.78);
  };
  const pluck=(path,index)=>{
-  path.classList.remove('plucked');
-  void path.getBoundingClientRect().width;
-  path.classList.add('plucked');
-  window.setTimeout(()=>path.classList.remove('plucked'),520);
-  playTone(index);
+   path.classList.remove('plucked');void path.getBoundingClientRect().width;path.classList.add('plucked');
+   window.setTimeout(()=>path.classList.remove('plucked'),520);playTone(index);
  };
  toggle.addEventListener('click',()=>{
-  soundEnabled=!soundEnabled;
-  toggle.setAttribute('aria-pressed',String(soundEnabled));
-  toggle.textContent=soundEnabled?'♫ Звук: вкл.':'♫ Звук: выкл.';
-  if(soundEnabled)audioReady();
+   soundEnabled=!soundEnabled;toggle.setAttribute('aria-pressed',String(soundEnabled));
+   toggle.textContent=soundEnabled?'♫ Звук: вкл.':'♫ Звук: выкл.';
+   if(soundEnabled)audioReady();
  });
  svg.addEventListener('pointermove',e=>{
-  const rect=svg.getBoundingClientRect(),y=(e.clientY-rect.top)/rect.height;
-  if(y<0||y>1)return;
-  const index=Math.max(0,Math.min(5,Math.round(y*5)));
-  const target=paths[index],now=performance.now();
-  if(now-lastPluck<110)return;
-  const localY=(index+.5)/6;
-  if(Math.abs(y-localY)<.075){
-   lastPluck=now;
-   pluck(target,index);
-  }
+   const rect=svg.getBoundingClientRect(),y=(e.clientY-rect.top)/rect.height;
+   if(y<0||y>1)return;
+   const index=Math.max(0,Math.min(5,Math.round(y*5)));
+   const target=paths[index],now=performance.now();
+   if(now-lastPluck<110)return;
+   const localY=(index+0.5)/6;
+   if(Math.abs(y-localY)<.075){lastPluck=now;pluck(target,index)}
  });
- paths.forEach((path,index)=>path.addEventListener('click',()=>{
-  if(soundEnabled)audioReady();
-  pluck(path,index);
- }));
+ paths.forEach((path,index)=>path.addEventListener('click',()=>{if(soundEnabled)audioReady();pluck(path,index)}));
 }
 
 function render(){
- if(page==='home'){
-  app.innerHTML=`<header class="hero">
-  <div class="strings-wrap">
-  <svg class="strings" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-label="Интерактивные струны">
-  <path data-string="0" d="M0 25 Q600 25 1200 25"/>
-  <path data-string="1" d="M0 49 Q600 49 1200 49"/>
-  <path data-string="2" d="M0 73 Q600 73 1200 73"/>
-  <path data-string="3" d="M0 97 Q600 97 1200 97"/>
-  <path data-string="4" d="M0 121 Q600 121 1200 121"/>
-  <path data-string="5" d="M0 145 Q600 145 1200 145"/>
-  </svg>
-  <button class="sound-toggle" type="button" aria-pressed="false">♫ Звук: выкл.</button>
-  </div>
-  ${lg('h')}
-  <h1 class="sr">SONORA</h1>
-  <p>Магазин музыкальных инструментов и оборудования</p>
-  <p class="slogan">Музыка начинается с тебя</p>
-  <a class="btn hero-cta" href="#toc">К содержанию</a>
-  </header>
-  <section id="toc">
-  <h2>Содержание</h2>
-  ${picks}
-  </section>`;
-  initStrings();
-  return;
- }
+ if(page==='home'){app.innerHTML=`<header class="hero"><div class="strings-wrap"><svg class="strings" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-label="Интерактивные струны"><path data-string="0" d="M0 25 Q600 25 1200 25"/><path data-string="1" d="M0 49 Q600 49 1200 49"/><path data-string="2" d="M0 73 Q600 73 1200 73"/><path data-string="3" d="M0 97 Q600 97 1200 97"/><path data-string="4" d="M0 121 Q600 121 1200 121"/><path data-string="5" d="M0 145 Q600 145 1200 145"/></svg><button class="sound-toggle" type="button" aria-pressed="false">♫ Звук: выкл.</button></div>${lg('h')}<h1 class="sr">SONORA</h1><p>Магазин музыкальных инструментов и оборудования</p><p class="slogan">Музыка начинается с тебя</p><a class="btn hero-cta" href="#toc">К содержанию</a></header><section id="toc"><h2>Содержание</h2>${picks}</section>`;initStrings();return}
  const i=SEC.findIndex(s=>s[0]===page);
- app.innerHTML=`<nav class="top">
- <a href="${root}index.html#toc">← Содержание</a>
- <a class="top-mark" href="${root}index.html">${lg('m')}</a>
- </nav>
- <h1>${SEC[i][1]}</h1>
- ${R[page]()}
- <nav class="pager">
- <a href="${href((i+7)%8)}">← ${SEC[(i+7)%8][1]}</a>
- <a href="${root}index.html#toc">Содержание</a>
- <a href="${href((i+1)%8)}">${SEC[(i+1)%8][1]} →</a>
- </nav>`;
- const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
- $$('.rv').forEach(e=>io.observe(e));
+ app.innerHTML=`<nav class="top"><a href="${root}index.html#toc">← Содержание</a><a class="top-mark" href="${root}index.html">${lg('m')}</a></nav><h1>${SEC[i][1]}</h1>${R[page]()}<nav class="pager"><a href="${href((i+7)%8)}">← ${SEC[(i+7)%8][1]}</a><a href="${root}index.html#toc">Содержание</a><a href="${href((i+1)%8)}">${SEC[(i+1)%8][1]} →</a></nav>`;
+ const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));$$('.rv').forEach(e=>io.observe(e));
  if($('#to'))test();
 }
 
-function test(){
- const o=$('#to');
- o.textContent=$('#tt').value;
- o.style.cssText=`font-family:${$('#tf').value};font-size:${$('#ts').value}px;font-weight:${$('#tw').value}`;
-}
+function test(){const o=$('#to');o.textContent=$('#tt').value;o.style.cssText=`font-family:${$('#tf').value};font-size:${$('#ts').value}px;font-weight:${$('#tw').value}`}
+function redraw(){const y=scrollY;render();$$('.rv').forEach(e=>e.classList.add('in'));scrollTo({top:y,behavior:'instant'})}
 
-function redraw(){
- const y=scrollY;
- render();
- $$('.rv').forEach(e=>e.classList.add('in'));
- scrollTo({top:y,behavior:'instant'});
-}
-
-addEventListener('click',e=>{
- const b=e.target.closest('button');
- if(!b)return;
- const d=b.dataset;
- if(d.set){
-  S[d.set]=d.v;
-  save();
-  redraw();
-  $(`[data-set="${d.set}"][data-v="${d.v}"]`).focus({preventScroll:true});
- }
- if('reset' in d){
-  S={...DEF};
-  save();
-  redraw();
- }
- if(d.copy){
-  const done=t=>{
-   const n=document.createElement('div');
-   n.className='toast';
-   n.role='status';
-   n.textContent=t;
-   document.body.append(n);
-   setTimeout(()=>n.remove(),1600);
-  };
-  navigator.clipboard
-   ?navigator.clipboard.writeText(d.copy).then(()=>done('Скопировано '+d.copy),()=>done('Не удалось скопировать '+d.copy))
-   :done('Скопируйте вручную: '+d.copy);
- }
- if(d.logo){
-  S.logoVariant=d.logo;
-  save();
-  $('#stage').innerHTML=lg(d.logo);
-  $$('[data-logo]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.logo===d.logo)));
- }
- if(d.logoColor){
-  S.logoColor=d.logoColor;
-  save();
-  const stage=$('#stage');
-  if(stage)stage.innerHTML=lg(S.logoVariant||'h');
-  $$('[data-logo-color]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.logoColor===d.logoColor)));
- }
- if(d.bg){
-  const stage=$('#stage');
-  if(stage){
-   stage.style.background=d.bg;
-   stage.style.color=['#E6E9F2','#8C7BF6'].includes(d.bg)?'#0B1F2B':'#E6E9F2';
-  }
-  $$('[data-bg]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.bg===d.bg)));
- }
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.set){S[d.set]=d.v;save();redraw();$(`[data-set="${d.set}"][data-v="${d.v}"]`).focus({preventScroll:true})}
+ if('reset' in d){S={...DEF};save();redraw()}
+ if(d.copy){const done=t=>{const n=document.createElement('div');n.className='toast';n.role='status';n.textContent=t;document.body.append(n);setTimeout(()=>n.remove(),1600)};
+  navigator.clipboard?navigator.clipboard.writeText(d.copy).then(()=>done('Скопировано '+d.copy),()=>done('Не удалось скопировать '+d.copy)):done('Скопируйте вручную: '+d.copy)}
+ if(d.logo){S.logoVariant=d.logo;save();$('#stage').innerHTML=lg(d.logo);$$('[data-logo]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.logo===d.logo)))}
+ if(d.logoColor){S.logoColor=d.logoColor;save();const stage=$('#stage');if(stage)stage.innerHTML=lg(S.logoVariant||'h');$$('[data-logo-color]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.logoColor===d.logoColor)))}
+ if(d.bg){const stage=$('#stage');if(stage){stage.style.background=d.bg;stage.style.color=['#E6E9F2','#8C7BF6'].includes(d.bg)?'#0B1F2B':'#E6E9F2'}$$('[data-bg]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.bg===d.bg)))}
 });
 
-addEventListener('input',e=>{
- const k=e.target.dataset.in;
- if(k){
-  S[k]=['size','weight'].includes(k)?+e.target.value:e.target.value;
-  save();
-  $('#live').innerHTML=poster()+card();
- }else if($('#to'))test();
-});
+addEventListener('input',e=>{const k=e.target.dataset.in;if(k){S[k]=['size','weight'].includes(k)?+e.target.value:e.target.value;save();$('#live').innerHTML=poster()+card()}else if($('#to'))test()});
 
 let last=0;
-if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
- addEventListener('pointermove',e=>{
-  if(Date.now()-last<110)return;
-  last=Date.now();
-  const n=document.createElement('span');
-  n.className='note';
-  n.textContent='♪♫♩♬'[last%4];
-  n.style.left=e.clientX+'px';
-  n.style.top=e.clientY+'px';
-  document.body.append(n);
-  setTimeout(()=>n.remove(),900);
- });
-}
+if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches)addEventListener('pointermove',e=>{if(Date.now()-last<110)return;last=Date.now();const n=document.createElement('span');n.className='note';n.textContent='♪♫♩♬'[last%4];n.style.left=e.clientX+'px';n.style.top=e.clientY+'px';document.body.append(n);setTimeout(()=>n.remove(),900)});
 
 render();
 if(location.hash)$(location.hash)?.scrollIntoView();
