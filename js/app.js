@@ -74,8 +74,19 @@ constructor:()=>`<div class="build"><div class="panel">${tools()}${keys()}<b>П�
 'final-brandbook':()=>`<button class="btn noprint" onclick="print()">Сохранить брендбук в PDF</button>`+block(esc(S.name),`<p class="lead">${esc(S.slogan)}</p><p>Магазин музыкальных инструментов и оборудования для тех, кто учится, играет, выступает и записывается. Аудитория 16–35 лет.</p>`)+block('Логотип',`<div class="stage brandbook-logo-row"><div class="logo-sample logo-sample-horizontal">${lg('h')}<small>Горизонтальный</small></div><div class="logo-sample logo-sample-vertical">${lg('v')}<small>Вертикальный</small></div><div class="logo-sample logo-sample-symbol">${lg('m')}<small>Знак</small></div></div>`)+block('Палитра '+PAL[S.palette][0],sw(S.palette))+block('Шрифты',`<p>Заголовки макетов: ${esc(S.font)}, насыщенность ${S.weight}, масштаб ${S.size}%. Основной текст: Manrope.</p>`)+block('Правила',rules)+block('Постер, композиция '+S.poster.toUpperCase(),poster())+block('Карточка, композиция '+S.card.toUpperCase(),card())
 };
 
-const PICK_COLORS=['#8C7BF6','#14A3A3','#E6E9F2','#A99BEF','#65BDB7','#C8D2E8','#14A3A3','#8C7BF6'];
-const PICK_ICONS=['Звук','Медиатор','Струны','Эквалайзер','Барабаны','Клавиши','Микрофон','Наушники'];
+const PICK_COLORS=['#B7A8F2','#14A3A3','#69BFB6','#D5DDED','#8C7BF6','#20A7A5','#B7A8F2','#8C7BF6'];
+
+const PICK_ICONS=[
+'<path d="M3 12h3l3-7 4 14 3-10 2 3h3"/>',
+'<path d="M12 22s8-8.2 8-13a8 8 0 1 0-16 0c0 4.8 8 13 8 13Z"/><circle cx="12" cy="9" r="2.5"/>',
+'<path d="M5 3v18M9 3v18M13 3v18M17 3v18M21 3v18"/>',
+'<path d="M4 20V9M9 20V4M14 20v-8M19 20V7M2 20h20"/>',
+'<path d="M4 7c0-2 16-2 16 0v9c0 2-16 2-16 0Z"/><path d="M4 7l8 5 8-5M8 16v3m8-3v3"/>',
+'<rect x="3" y="7" width="18" height="12" rx="1"/><path d="M7 7v7h3V7m4 0v7h3V7m-7 7v5m4-5v5"/>',
+'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/>',
+'<path d="M3 13v-2a9 9 0 0 1 18 0v2"/><path d="M3 12h4v8H5a2 2 0 0 1-2-2Zm18 0h-4v8h2a2 2 0 0 0 2-2Z"/>'
+];
+
 const shuffledPickColors=[...PICK_COLORS];
 
 for(let i=shuffledPickColors.length-1;i>0;i--){
@@ -86,16 +97,15 @@ for(let i=shuffledPickColors.length-1;i>0;i--){
 const picks=`<nav class="picks" aria-label="Содержание">${SEC.map(([,n],i)=>{
  const color=shuffledPickColors[i];
  const hover=color==='#14A3A3'?'#8C7BF6':'#14A3A3';
- const icon=ICONS[PICK_ICONS[i]];
- return `<a class="pick" href="${href(i)}" style="--pick-color:${color};--pick-hover:${hover}" aria-label="${esc(n)}, раздел ${i+1}">
+ return `<a class="pick" href="${href(i)}" style="--pick-color:${color};--pick-hover:${hover}" aria-label="${esc(n)}, раздел ${String(i+1).padStart(2,'0')}">
  <svg class="pick-shape" viewBox="0 0 216 260" aria-hidden="true">
  <path d="M108 0C140 0 165 12 185 24c20 14 31 32 31 52 0 10-2 18-6 27-24 58-52 98-99 155q-3 3-6 0C58 201 30 161 6 103 2 94 0 86 0 76c0-20 11-38 31-52C51 12 76 0 108 0z"/>
  </svg>
  <span class="pick-content">
- <svg class="pick-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg>
+ <svg class="pick-icon" viewBox="0 0 24 24" aria-hidden="true">${PICK_ICONS[i]}</svg>
  <strong>${esc(n)}</strong>
- <small>${String(i+1).padStart(2,'0')}</small>
  </span>
+ <small class="pick-number">${String(i+1).padStart(2,'0')}</small>
  </a>`;
 }).join('')}</nav>`;
 
