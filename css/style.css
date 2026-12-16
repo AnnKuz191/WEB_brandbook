@@ -304,3 +304,98 @@ html{scroll-snap-type:y proximity}
   .pick:hover,.pick:focus-visible{transform:none}
   .pick:nth-child(n+5):hover,.pick:nth-child(n+5):focus-visible{transform:none}
 }
+
+
+#toc .pick {
+  position: relative;
+}
+
+#toc .pick .pick-content {
+  position: absolute;
+  top: 13%;
+  left: 8%;
+  right: 8%;
+  bottom: auto;
+  inset: 13% 8% auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+  color: #0B1F2B;
+  text-align: center;
+}
+
+#toc .pick .pick-icon {
+  display: block;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  margin: 0;
+  fill: none;
+  stroke: #0B1F2B;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#toc .pick .pick-content strong {
+  display: block;
+  width: 100%;
+  padding: 0 12px;
+  font: 700 clamp(13px, 1.35vw, 18px)/1.4 Unbounded, sans-serif;
+  color: #0B1F2B;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#toc .pick > small.pick-number {
+  position: absolute;
+  z-index: 3;
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: #0B1F2B;
+  font: 800 24px/1 Manrope, sans-serif;
+  text-align: center;
+  opacity: 1;
+}
+
+@media(max-width:900px) {
+  #toc .pick .pick-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  #toc .pick .pick-content strong {
+    font-size: 15px;
+  }
+}
+
+@media(max-width:560px) {
+  #toc .pick .pick-content {
+    gap: 8px;
+  }
+
+  #toc .pick .pick-icon {
+    width: 27px;
+    height: 27px;
+    flex-basis: 27px;
+  }
+
+  #toc .pick .pick-content strong {
+    font-size: 11px;
+    padding: 0 5px;
+  }
+
+  #toc .pick > small.pick-number {
+    font-size: 18px;
+  }
+}
+
