@@ -62,7 +62,66 @@ constructor:()=>`<div class="build"><div class="panel">${tools()}${keys()}<b>П�
 'final-brandbook':()=>`<button class="btn noprint" onclick="print()">Сохранить брендбук в PDF</button>`+block(esc(S.name),`<p class="lead">${esc(S.slogan)}</p><p>Магазин музыкальных инструментов и оборудования для тех, кто учится, играет, выступает и записывается. Аудитория 16–35 лет.</p>`)+block('Логотип',`<div class="stage brandbook-logo-row"><div class="logo-sample logo-sample-horizontal">${lg('h')}<small>Горизонтальный</small></div><div class="logo-sample logo-sample-vertical">${lg('v')}<small>Вертикальный</small></div><div class="logo-sample logo-sample-symbol">${lg('m')}<small>Знак</small></div></div>`)+block('Палитра '+PAL[S.palette][0],sw(S.palette))+block('Шрифты',`<p>Заголовки макетов: ${esc(S.font)}, насыщенность ${S.weight}, масштаб ${S.size}%. Основной текст: Manrope.</p>`)+block('Правила',rules)+block('Постер, композиция '+S.poster.toUpperCase(),poster())+block('Карточка, композиция '+S.card.toUpperCase(),card())
 };
 
-const picks=`<nav class="picks" aria-label="Содержание">${SEC.map(([,n],i)=>`<a class="pick" href="${href(i)}"><svg viewBox="0 0 216 260" aria-hidden="true"><path d="M108 0C140 0 165 12 185 24c20 14 31 32 31 52 0 10-2 18-6 27-24 58-52 98-99 155q-3 3-6 0C58 201 30 161 6 103 2 94 0 86 0 76c0-20 11-38 31-52C51 12 76 0 108 0z"/></svg><span><small>0${i+1}</small>${n}</span></a>`).join('')}</nav>`;
+
+const PICK_COLORS = [
+  ['#F2A65A', '#5A9CF2'],
+  ['#B7A7F6', '#E6F6A7'],
+  ['#8BD3C7', '#D38B97'],
+  ['#F28C82', '#82E8F2'],
+  ['#E7CB70', '#708CE7'],
+  ['#E8A6C8', '#A6E8C6'],
+  ['#8BB9E8', '#E8BA8B'],
+  ['#65C7BD', '#C7656F']
+];
+
+const PICK_ICONS = [
+  'Звук',
+  'Медиатор',
+  'Струны',
+  'Эквалайзер',
+  'Бас-гитара',
+  'Клавиши',
+  'Микрофон',
+  'Наушники'
+];
+
+// Перемешиваем цвета, чтобы не было повторяющегося ритма
+const shuffledPickColors = [...PICK_COLORS];
+
+for (let i = shuffledPickColors.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [shuffledPickColors[i], shuffledPickColors[j]] =
+    [shuffledPickColors[j], shuffledPickColors[i]];
+}
+
+const picks = `<nav class="picks" aria-label="Содержание">
+  ${SEC.map(([, name], i) => {
+    const [color, hover] = shuffledPickColors[i];
+    const icon = PICK_ICONS[i];
+
+    return `
+      <a
+        class="pick"
+        href="${href(i)}"
+        style="--pick-color:${color};--pick-hover:${hover}"
+        aria-label="${name}, страница ${i + 1}"
+      >
+        <svg viewBox="0 0 216 260" aria-hidden="true">
+          <path d="M108 0C140 0 165 12 185 24c20 14 31 32 31 52 0 10-2 18-6 27-24 58-52 98-99 155q-3 3-6 0C58 201 30 161 6 103 2 94 0 86 0 76c0-20 11-38 31-52C51 12 76 0 108 0z"/>
+        </svg>
+
+        <span class="pick-content">
+          <svg class="pick-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="${ICONS[icon]}"/>
+          </svg>
+
+          <strong>${name}</strong>
+          <small>${String(i + 1).padStart(2, '0')}</small>
+        </span>
+      </a>
+    `;
+  }).join('')}
+</nav>`;
 
 let stringAudio=null, soundEnabled=false;
 function initStrings(){
