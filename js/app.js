@@ -87,16 +87,9 @@ const PICK_ICONS=[
 '<path d="M3 13v-2a9 9 0 0 1 18 0v2"/><path d="M3 12h4v8H5a2 2 0 0 1-2-2Zm18 0h-4v8h2a2 2 0 0 0 2-2Z"/>'
 ];
 
-const shuffledPickColors=[...PICK_COLORS];
-
-for(let i=shuffledPickColors.length-1;i>0;i--){
- const j=Math.floor(Math.random()*(i+1));
- [shuffledPickColors[i],shuffledPickColors[j]]=[shuffledPickColors[j],shuffledPickColors[i]];
-}
-
 const picks=`<nav class="picks" aria-label="Содержание">${SEC.map(([,n],i)=>{
- const color=shuffledPickColors[i];
- const hover=color==='#14A3A3'?'#8C7BF6':'#14A3A3';
+ const color=PICK_COLORS[i];
+ const hover=i%2===0?'#14A3A3':'#8C7BF6';
  return `<a class="pick" href="${href(i)}" style="--pick-color:${color};--pick-hover:${hover}" aria-label="${esc(n)}, раздел ${String(i+1).padStart(2,'0')}">
  <svg class="pick-shape" viewBox="0 0 216 260" aria-hidden="true">
  <path d="M108 0C140 0 165 12 185 24c20 14 31 32 31 52 0 10-2 18-6 27-24 58-52 98-99 155q-3 3-6 0C58 201 30 161 6 103 2 94 0 86 0 76c0-20 11-38 31-52C51 12 76 0 108 0z"/>
