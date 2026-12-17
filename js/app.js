@@ -71,10 +71,10 @@ block('Основа бренда',`<div class="grid base-grid">
     <h3>Тон общения</h3>
     <p>На «ты», по делу и без снобизма. «Попробуй, мы настроим», а не «приобретите товар».</p>
   </article>
-  <article class="tile">
-    <h3>Слоган</h3>
-    <p>${esc(S.slogan)}</p>
-  </article>
+  <article class="tile slogan-tile">
+   <h3>Слоган</h3>
+   <p>${esc(S.slogan)}</p>
+ </article>
 </div>`)+
 block('Целевая аудитория',`<p class="lead">${esc(S.audience)}</p>`+
   list([
