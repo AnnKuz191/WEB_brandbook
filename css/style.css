@@ -733,3 +733,37 @@ html {
 .mock-logo.align-right {
   justify-content: flex-end;
 }
+
+
+.field-error {
+  display: block;
+  min-height: 0;
+  margin-top: 5px;
+  color: #FF8F8F;
+  font-size: 12px;
+}
+
+[data-in="name"][aria-invalid="true"],
+[data-in="slogan"][aria-invalid="true"] {
+  border-color: #FF8F8F;
+  box-shadow: 0 0 0 2px #FF8F8F33;
+}
+
+.storage-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid #14A3A355;
+  border-radius: 10px;
+  background: #14A3A310;
+  color: #AFC1CC;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.storage-error:not(:empty) {
+  color: #FF9B8F;
+  font-weight: 700;
+}
