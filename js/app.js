@@ -258,8 +258,8 @@ function render(){
    ${SEC[(i+1)%8][1]}
    <span class="arrow-icon arrow-right" aria-hidden="true"></span>
   </a>
- </nav>
- const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
+  </nav>`;
+  const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
  $$('.rv').forEach(e=>io.observe(e));
  if($('#to'))test();
 }
