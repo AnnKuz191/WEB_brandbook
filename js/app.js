@@ -72,7 +72,7 @@ ${[['h','Горизонтальный'],['v','Вертикальный'],['m','�
 </div>
 <b>Расположение логотипа</b>
 <div class="seg logo-align">
-${[['left','Слева'],['center','По центру'],['right','Справа']].map(([v,n])=>`<button type="button" data-logo-align="${v}" aria-pressed="${(S.logoAlign||'center')===v}">${n}</button>`).join('')}
+${[['left','Слева'],['center','Центр'],['right','Справа']].map(([v,n])=>`<button type="button" data-logo-align="${v}" aria-pressed="${(S.logoAlign||'center')===v}">${n}</button>`).join('')}
 </div>
 <label>Размер логотипа
 <input type="range" min="50" max="150" step="5" data-in="logoSize" value="${S.logoSize||100}">
