@@ -658,3 +658,36 @@ html {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.mock-logo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: none;
+  min-height: 45px;
+}
+
+.mock-logo .brand-logo {
+  height: auto;
+  max-width: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+
+.logo-size-value {
+  display: block;
+  margin-top: 5px;
+  color: #14A3A3;
+  font-weight: 700;
+}
+
+.logo-variants {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+.logo-variants button {
+  min-height: 38px;
+}
