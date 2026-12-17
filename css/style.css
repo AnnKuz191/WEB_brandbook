@@ -767,3 +767,58 @@ html {
   color: #FF9B8F;
   font-weight: 700;
 }
+
+
+.logo-combination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 45px;
+}
+
+.logo-combination .brand-symbol {
+  display: block;
+  width: calc(var(--logo-width) * 0.28);
+  max-width: 75px;
+  height: auto;
+  flex: none;
+  object-fit: contain;
+}
+
+.logo-combination .brand-name {
+  color: var(--c4, #E6E9F2);
+  font-family: Unbounded, sans-serif;
+  font-size: clamp(16px, 2vw, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.logo-combination.logo-vertical {
+  flex-direction: column;
+  gap: 5px;
+}
+
+.logo-combination.logo-vertical .brand-symbol {
+  width: calc(var(--logo-width) * 0.65);
+  max-width: 90px;
+}
+
+.logo-combination.logo-vertical .brand-name {
+  text-align: center;
+  font-size: clamp(13px, 1.5vw, 22px);
+}
+
+.logo-combination.align-left {
+  justify-content: flex-start;
+}
+
+.logo-combination.align-center {
+  justify-content: center;
+}
+
+.logo-combination.align-right {
+  justify-content: flex-end;
+}
