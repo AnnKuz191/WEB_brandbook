@@ -20,7 +20,7 @@ const brandName=()=>{
 
  return `<div class="mock-logo logo-combination align-${S.logoAlign||'center'} ${variant==='v'?'logo-vertical':''}" style="--logo-width:${width}%">
   <img class="brand-symbol" src="${root}assets/logo/logo-${LOGO_COLOR()}.svg" alt="">
-  <span class="brand-name">${esc(S.name)}</span>
+  <span class="brand-name" style="font-size:${Math.max(12,Math.min(42,(S.brandNameSize||100)*0.24))}px">${esc(S.name)}</span>
  </div>`;
 };
 const theme=()=>{const p=PAL[S.palette];return `--c0:${p[1]};--c1:${p[2]};--c2:${p[3]};--c3:${p[4]};--f:${S.font};--k:${S.size/100};--w:${S.weight}`};
@@ -84,6 +84,10 @@ ${[['left','Слева'],['center','Центр'],['right','Справа']].map((
 <label>Размер логотипа
 <input type="range" min="50" max="150" step="5" data-in="logoSize" value="${S.logoSize||100}">
 <output class="logo-size-value">${S.logoSize||100}%</output>
+</label>
+<label>Размер названия
+<input type="range" min="50" max="180" step="5" data-in="brandNameSize" value="${S.brandNameSize||100}">
+<output class="brand-name-size-value">${S.brandNameSize||100}%</output>
 </label>
 <label>
   Название бренда
@@ -467,9 +471,7 @@ addEventListener('input',e=>{
 
       S[k]=e.target.value.trim();
     }else{
-      S[k]=['size','weight','logoSize'].includes(k)
-        ? +e.target.value
-        : e.target.value;
+   S[k]=['size','weight','logoSize','brandNameSize'].includes(k)?+e.target.value:e.target.value;
     }
 
     save();
@@ -481,6 +483,12 @@ addEventListener('input',e=>{
     if(sizeOutput && k==='logoSize'){
       sizeOutput.textContent=S.logoSize+'%';
     }
+    
+    const nameSizeOutput=$('.brand-name-size-value');
+    if(nameSizeOutput && k==='brandNameSize'){
+      nameSizeOutput.textContent=S.brandNameSize+'%';
+    }
+    
 
     const storageError=$('.storage-error');
     if(storageError){
