@@ -23,7 +23,7 @@ const block=(t,h)=>`<section class="rv"><h2>${t}</h2>${h}</section>`;
 const list=a=>`<div class="grid audience-grid">${a.map(([t,d])=>`<article class="tile"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>`;
 
 function initScrollReveal(){
- const items=$$('.rv, .hero, #toc h2, .pick, .rv .tile, .rv .lead, .rv table, .rv .stage, .rv .panel');
+ const items=$$('.hero, #toc h2, #toc .pick, .rv > *');
  const io=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    if(entry.isIntersecting){
@@ -32,13 +32,13 @@ function initScrollReveal(){
    }
   });
  },{
-  threshold:0.12,
-  rootMargin:'0px 0px -45px 0px'
+  threshold:0.08,
+  rootMargin:'0px 0px -55px 0px'
  });
 
  items.forEach((el,index)=>{
   el.classList.add('scroll-reveal');
-  el.style.setProperty('--reveal-delay',`${(index%6)*75}ms`);
+  el.style.setProperty('--reveal-delay',`${(index%6)*110}ms`);
   io.observe(el);
  });
 }
