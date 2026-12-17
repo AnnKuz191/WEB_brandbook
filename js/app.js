@@ -23,7 +23,7 @@ const block=(t,h)=>`<section class="rv"><h2>${t}</h2>${h}</section>`;
 const list=a=>`<div class="grid audience-grid">${a.map(([t,d])=>`<article class="tile"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>`;
 
 function initScrollReveal(){
- const items=$$('.hero, #toc h2, #toc .pick, .rv > *');
+ const items=$$('.hero, #toc h2, .rv');
  const io=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    if(entry.isIntersecting){
