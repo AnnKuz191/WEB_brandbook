@@ -78,7 +78,38 @@ ${[['left','Слева'],['center','Центр'],['right','Справа']].map((
 <input type="range" min="50" max="150" step="5" data-in="logoSize" value="${S.logoSize||100}">
 <output class="logo-size-value">${S.logoSize||100}%</output>
 </label>
-<label>Слоган<input data-in="slogan" maxlength="70" value="${esc(S.slogan)}"></label>
+<label>
+  Название бренда
+  <input
+    data-in="name"
+    id="brand-name-input"
+    maxlength="40"
+    value="${esc(S.name)}"
+    required
+    aria-describedby="name-error"
+  >
+  <small class="field-error" id="name-error" role="alert"></small>
+</label>
+
+<label>
+  Слоган
+  <input
+    data-in="slogan"
+    id="brand-slogan-input"
+    maxlength="70"
+    value="${esc(S.slogan)}"
+    required
+    aria-describedby="slogan-error"
+  >
+  <small class="field-error" id="slogan-error" role="alert"></small>
+</label>
+
+<p class="storage-notice">
+  <span class="storage-info">
+    Настройки сохраняются только в этом браузере и не передаются по ссылке другим пользователям.
+  </span>
+  <span class="storage-error" role="status" aria-live="polite">${STORAGE_AVAILABLE ? '' : 'Не удалось получить доступ к хранилищу. Сайт продолжит работу без сохранения настроек.'}</span>
+</p>
 <label>Шрифт заголовков
 <select data-in="font">${['Unbounded','Manrope'].map(f=>`<option ${S.font===f?'selected':''}>${f}</option>`).join('')}</select>
 </label>
@@ -318,6 +349,33 @@ function test(){
  o.style.cssText=`font-family:${$('#tf').value};font-size:${$('#ts').value}px;font-weight:${$('#tw').value}`;
 }
 
+function validateBrandFields(){
+  const fields = [
+    { id: '#brand-name-input', error: '#name-error', label: 'Название бренда' },
+    { id: '#brand-slogan-input', error: '#slogan-error', label: 'Слоган' }
+  ];
+
+  let valid = true;
+
+  fields.forEach(field => {
+    const input = $(field.id);
+    const error = $(field.error);
+
+    if (!input || !error) return;
+
+    const empty = !input.value.trim();
+
+    input.setAttribute('aria-invalid', String(empty));
+    error.textContent = empty
+      ? `Заполните поле «${field.label}».`
+      : '';
+
+    if (empty) valid = false;
+  });
+
+  return valid;
+}
+
 function redraw(){
  const y=scrollY;
  render();
@@ -392,15 +450,40 @@ addEventListener('click',e=>{
 });
 
 addEventListener('input',e=>{
- const k=e.target.dataset.in;
- if(k){
-  S[k]=['size','weight'].includes(k)?+e.target.value:e.target.value;
-  save();
-  $('#live').innerHTML=poster()+card();
-  
-  const sizeOutput=$('.logo-size-value');
-  if(sizeOutput && k==='logoSize')sizeOutput.textContent=S.logoSize+'%';
- }else if($('#to'))test();
+  const k=e.target.dataset.in;
+
+  if(k){
+    if(['name','slogan'].includes(k)){
+      validateBrandFields();
+
+      if(!e.target.value.trim()) return;
+
+      S[k]=e.target.value.trim();
+    }else{
+      S[k]=['size','weight','logoSize'].includes(k)
+        ? +e.target.value
+        : e.target.value;
+    }
+
+    save();
+
+    const live=$('#live');
+    if(live) live.innerHTML=poster()+card();
+
+    const sizeOutput=$('.logo-size-value');
+    if(sizeOutput && k==='logoSize'){
+      sizeOutput.textContent=S.logoSize+'%';
+    }
+
+    const storageError=$('.storage-error');
+    if(storageError){
+      storageError.textContent=STORAGE_AVAILABLE
+        ? ''
+        : 'Не удалось сохранить настройки. Сайт продолжает работать, но изменения не сохранятся после закрытия страницы.';
+    }
+  }else if($('#to')){
+    test();
+  }
 });
 
 let last=0;
