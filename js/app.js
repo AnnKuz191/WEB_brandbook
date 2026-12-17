@@ -281,7 +281,8 @@ function render(){
    <span class="arrow-icon arrow-right" aria-hidden="true"></span>
   </a>
   </nav>`;
- initScrollReveal();
+  if (window.lucide) lucide.createIcons();
+  initScrollReveal();
  if($('#to'))test();
 }
 
