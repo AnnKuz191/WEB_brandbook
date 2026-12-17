@@ -20,7 +20,7 @@ const AB=[['a','Композиция A'],['b','Композиция B']];
 const keys=()=>`<div class="keys">${Object.entries(PAL).map(([id,p])=>`<button data-set="palette" data-v="${id}" aria-pressed="${S.palette===id}" style="--a:${p[2]};--b:${p[3]}"><span>${p[0]}</span></button>`).join('')}</div>`;
 const sw=id=>`<div class="sw">${PAL[id].slice(1).map((h,i)=>`<button data-copy="${h}" style="background:${h};color:${i==3?'#111':'#fff'}"><small>${['Основной','Дополнительный','Акцент','Светлый'][i]}</small>${h}</button>`).join('')}</div>`;
 const block=(t,h)=>`<section class="rv"><h2>${t}</h2>${h}</section>`;
-const list=a=>`<div class="grid">${a.map(([t,d])=>`<article class="tile"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>`;
+const list=a=>`<div class="grid audience-grid">${a.map(([t,d])=>`<article class="tile"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>`;
 
 const ICONS={
 'Гитары':'M12 12l8-8M18 2l4 4M12 9C8 9 9 12 6 12S2 17 5 20s8 1 8-2 3-2 2-6M6 16l3 3',
