@@ -10,7 +10,12 @@ const lg=(t='h',color=LOGO_COLOR())=>{
  const file=t==='m'?`logo-${c}.svg`:`logo_name-${c}.svg`;
  return `<img class="brand-logo logo-${t}" src="${root}assets/logo/${file}" alt="SONORA" role="img">`;
 };
-const brandName=()=>lg('h');
+const brandName=()=>{
+ const variant=S.logoVariant||'h';
+ const base=variant==='v'?38:variant==='m'?22:55;
+ const width=base*(S.logoSize||100)/100;
+ return `<div class="mock-logo"><img class="brand-logo logo-${variant}" src="${root}assets/logo/${variant==='v'?'logo-vertical-':variant==='m'?'logo-':'logo_name-'}${LOGO_COLOR()}.svg" alt="SONORA" style="width:${width}%"></div>`;
+};
 const theme=()=>{const p=PAL[S.palette];return `--c0:${p[1]};--c1:${p[2]};--c2:${p[3]};--c3:${p[4]};--f:${S.font};--k:${S.size/100};--w:${S.weight}`};
 const mock=(kind,v,label='')=>`<div class="mock ${kind} v-${v}" style="${theme()}"><i class="rings"></i>${brandName()}<h3>${esc(S.slogan)}</h3><p>${label||'Инструменты и оборудование'}</p></div>`;
 const poster=()=>mock('poster',S.poster,'Гитары, клавиши, барабаны и всё для домашней студии');
@@ -61,7 +66,24 @@ const ICONS = {
 const svg=c=>`<svg viewBox="0 0 200 100" class="art" aria-hidden="true">${c}</svg>`;
 const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 
-const tools=()=>`<label>Название<input data-in="name" maxlength="24" value="${esc(S.name)}"></label><label>Слоган<input data-in="slogan" maxlength="70" value="${esc(S.slogan)}"></label><label>Шрифт заголовков<select data-in="font">${['Unbounded','Manrope'].map(f=>`<option ${S.font===f?'selected':''}>${f}</option>`).join('')}</select></label><label>Размер текста<input type="range" min="70" max="130" data-in="size" value="${S.size}"></label><label>Насыщенность<input type="range" min="300" max="800" step="100" data-in="weight" value="${S.weight}"></label>`;
+const tools=()=>`<b>Вариант логотипа</b>
+<div class="seg logo-variants" aria-label="Вариант логотипа">
+${[['h','Горизонтальный'],['v','Вертикальный'],['m','Знак']].map(([v,n])=>`<button type="button" data-logo="${v}" aria-pressed="${(S.logoVariant||'h')===v}">${n}</button>`).join('')}
+</div>
+<label>Размер логотипа
+<input type="range" min="50" max="150" step="5" data-in="logoSize" value="${S.logoSize||100}">
+<output class="logo-size-value">${S.logoSize||100}%</output>
+</label>
+<label>Слоган<input data-in="slogan" maxlength="70" value="${esc(S.slogan)}"></label>
+<label>Шрифт заголовков
+<select data-in="font">${['Unbounded','Manrope'].map(f=>`<option ${S.font===f?'selected':''}>${f}</option>`).join('')}</select>
+</label>
+<label>Размер текста
+<input type="range" min="70" max="130" data-in="size" value="${S.size}">
+</label>
+<label>Насыщенность
+<input type="range" min="300" max="800" step="100" data-in="weight" value="${S.weight}">
+</label>`;
 
 const rules='<ul><li>Вокруг логотипа оставляйте поле не меньше половины высоты знака.</li><li>Минимальная ширина: горизонтальный логотип 120 px (30 мм), знак 24 px (8 мм).</li><li>Не растягивайте, не поворачивайте и не перекрашивайте логотип в несколько цветов.</li><li>Unbounded — для заголовков, Manrope — для текста.</li></ul>';
 
@@ -328,10 +350,16 @@ addEventListener('click',e=>{
    :done('Скопируйте вручную: '+d.copy);
  }
  if(d.logo){
-  S.logoVariant=d.logo;
-  save();
-  $('#stage').innerHTML=lg(d.logo);
-  $$('[data-logo]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.logo===d.logo)));
+   S.logoVariant=d.logo;
+   save();
+ 
+   const stage=$('#stage');
+   if(stage)stage.innerHTML=lg(d.logo);
+ 
+   $$('[data-logo]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.logo===d.logo)));
+ 
+   const live=$('#live');
+   if(live)live.innerHTML=poster()+card();
  }
  if(d.logoColor){
   S.logoColor=d.logoColor;
@@ -356,6 +384,9 @@ addEventListener('input',e=>{
   S[k]=['size','weight'].includes(k)?+e.target.value:e.target.value;
   save();
   $('#live').innerHTML=poster()+card();
+  
+  const sizeOutput=$('.logo-size-value');
+  if(sizeOutput && k==='logoSize')sizeOutput.textContent=S.logoSize+'%';
  }else if($('#to'))test();
 });
 
