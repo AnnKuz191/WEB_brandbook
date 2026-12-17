@@ -118,7 +118,19 @@ block('Так нельзя',`<div class="grid">${[['transform:scaleY(2)','Рас
 
 typography:()=>block('Два шрифта',['Unbounded','Manrope'].map(f=>`<div class="tile spec" style="font-family:${f}"><h3 style="font-family:${f}">${f}</h3><p>АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ<br>абвгдеёжзийклмнопрстуфхцчшщъыьэюя<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789</p></div>`).join(''))+
 block('Иерархия',`<p style="font:700 clamp(32px,7vw,64px)/1.15 Unbounded">Заголовок H1</p><p style="font:600 36px Unbounded">Заголовок H2</p><p style="font:600 24px Manrope">Заголовок H3</p><p>Основной текст — Manrope 16 / 26.</p><p><small>Подпись — Manrope 13 / 18.</small></p>`)+
-block('Тестер',`<div class="panel"><label>Текст<input id="tt" value="${esc(S.slogan)}"></label><label>Шрифт<select id="tf"><option>Unbounded</option><option>Manrope</option></select></label><label>Размер<input id="ts" type="range" min="14" max="90" value="40"></label><label>Насыщенность<input id="tw" type="range" min="300" max="800" step="100" value="600"></label></div><output class="tile" id="to"></output>`),
+block('Тестер',`<div class="panel"><label>Текст<input id="tt" value="${esc(S.slogan)}"></label><label>Шрифт<select id="tf"><option>Unbounded</option><option>Manrope</option></select></label><label>Размер
+  <div class="note-slider">
+    <input id="ts" type="range" min="14" max="90" value="40">
+    <span class="note-slider-thumb" aria-hidden="true">♫</span>
+  </div>
+</label>
+<label>Насыщенность
+  <div class="note-slider">
+    <input id="tw" type="range" min="300" max="800" step="100" value="600">
+    <span class="note-slider-thumb" aria-hidden="true">♫</span>
+  </div>
+</label>
+</div><output class="tile" id="to"></output>`),
 
 colors:()=>block('Клавиши палитр',keys()+`<p>Нажми на клавишу, чтобы сменить тему макетов. Нажми на образец, чтобы скопировать HEX.</p>`+sw(S.palette))+
 block('Фон, текст и кнопки',`<div class="pair">${poster()}<div class="demo" style="${theme()}"><h3>${esc(S.slogan)}</h3><p>Светлый текст на основном фоне.</p><span>Акцентная кнопка</span><em>Дополнительная</em></div></div>`)+
@@ -283,7 +295,20 @@ function render(){
   </nav>`;
   if (window.lucide) lucide.createIcons();
   initScrollReveal();
- if($('#to'))test();
+  if($('#to'))test();
+  updateNoteSliders();
+}
+
+function updateNoteSliders(){
+  $$('.note-slider').forEach(slider=>{
+    const input=slider.querySelector('input');
+    const thumb=slider.querySelector('.note-slider-thumb');
+    const min=Number(input.min);
+    const max=Number(input.max);
+    const value=Number(input.value);
+    const percent=(value-min)/(max-min);
+    thumb.style.left=`${percent*100}%`;
+  });
 }
 
 function test(){
@@ -351,12 +376,19 @@ addEventListener('click',e=>{
 });
 
 addEventListener('input',e=>{
- const k=e.target.dataset.in;
- if(k){
-  S[k]=['size','weight'].includes(k)?+e.target.value:e.target.value;
-  save();
-  $('#live').innerHTML=poster()+card();
- }else if($('#to'))test();
+  const k=e.target.dataset.in;
+
+  if(e.target.matches('#ts, #tw')){
+    updateNoteSliders();
+  }
+
+  if(k){
+    S[k]=['size','weight'].includes(k)?+e.target.value:e.target.value;
+    save();
+    $('#live').innerHTML=poster()+card();
+  }else if($('#to')){
+    test();
+  }
 });
 
 let last=0;
