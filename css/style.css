@@ -714,3 +714,22 @@ html {
 .logo-align button {
   min-height: 38px;
 }
+
+
+.mock-logo {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.mock-logo.align-left {
+  justify-content: flex-start;
+}
+
+.mock-logo.align-center {
+  justify-content: center;
+}
+
+.mock-logo.align-right {
+  justify-content: flex-end;
+}
