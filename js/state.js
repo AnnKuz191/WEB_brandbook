@@ -26,6 +26,7 @@ const DEF = {
 };
 
 let S = { ...DEF };
+let STORAGE_AVAILABLE = true;
 
 try {
   const d = JSON.parse(localStorage.getItem(KEY)) || {};
@@ -35,7 +36,9 @@ try {
       S[k] = d[k];
     }
   }
-} catch (e) {}
+} catch (e) {
+  STORAGE_AVAILABLE = false;
+}
 
 if (!PAL[S.palette]) {
   S.palette = DEF.palette;
@@ -44,5 +47,8 @@ if (!PAL[S.palette]) {
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(S));
-  } catch (e) {}
+    STORAGE_AVAILABLE = true;
+  } catch (e) {
+    STORAGE_AVAILABLE = false;
+  }
 }
