@@ -432,8 +432,7 @@ html{scroll-snap-type:y proximity}
   box-shadow: 0 10px 28px #0003, 0 0 18px #14A3A31A;
 }
 
-
-.base-grid .tile:last-child {
+.base-grid .slogan-tile {
   grid-column: 1 / -1;
   min-height: auto;
   display: flex;
@@ -445,13 +444,13 @@ html{scroll-snap-type:y proximity}
   border: 1px solid #14A3A355;
 }
 
-.base-grid .tile:last-child h3 {
+.base-grid .slogan-tile h3 {
   margin: 0;
   color: #8DE0D7;
   flex-shrink: 0;
 }
 
-.base-grid .tile:last-child p {
+.base-grid .slogan-tile p {
   margin: 0;
   font-family: 'Unbounded', sans-serif;
   font-size: clamp(17px, 2vw, 25px);
@@ -459,14 +458,13 @@ html{scroll-snap-type:y proximity}
 }
 
 @media (max-width: 600px) {
-  .base-grid .tile:last-child {
+  .base-grid .slogan-tile {
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
   }
 
-  .base-grid .tile:last-child p {
+  .base-grid .slogan-tile p {
     text-align: left;
   }
 }
-
