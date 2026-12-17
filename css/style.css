@@ -493,8 +493,8 @@ html{scroll-snap-type:y proximity}
   width: 8px;
   height: 16px;
   background: currentColor;
-  -webkit-mask: url("../assets/strelka.svg") center / contain no-repeat;
-  mask: url("../assets/strelka.svg") center / contain no-repeat;
+  -webkit-mask: url("../assets/logo/strelka.svg") center / contain no-repeat;
+  mask: url("../assets/logo/strelka.svg") center / contain no-repeat;
   transition: transform 0.25s ease;
 }
 
