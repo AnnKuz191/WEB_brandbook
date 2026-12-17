@@ -17,7 +17,7 @@ const poster=()=>mock('poster',S.poster,'Гитары, клавиши, бара�
 const card=()=>mock('social',S.card,'Приходи и попробуй звук вживую');
 const seg=(k,opts)=>`<div class="seg">${opts.map(([v,n])=>`<button data-set="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${n}</button>`).join('')}</div>`;
 const AB=[['a','Композиция A'],['b','Композиция B']];
-const keys=()=>`<div class="keys">${Object.entries(PAL).map(([id,p])=>`<button data-set="palette" data-v="${id}" aria-pressed="${S.palette===id}" style="--a:${p[2]};--b:${p[3]}"><span>${p[0]}</span></button>`).join('')}</div>`;
+const keys=()=>`<div class="keys">${Object.entries(PAL).map(([id,p],i)=>`<div class="key-wrap"><button data-set="palette" data-v="${id}" aria-pressed="${S.palette===id}" style="--a:${p[2]};--b:${p[3]}"><span>${p[0]}</span></button>${[0,1,3].includes(i)?'<span class="black-key" aria-hidden="true"></span>':''}</div>`).join('')}</div>`;
 const sw=id=>`<div class="sw">${PAL[id].slice(1).map((h,i)=>`<button data-copy="${h}" style="background:${h};color:${i==3?'#111':'#fff'}"><small>${['Основной','Дополнительный','Акцент','Светлый'][i]}</small>${h}</button>`).join('')}</div>`;
 const block=(t,h)=>`<section class="rv"><h2>${t}</h2>${h}</section>`;
 const list=a=>`<div class="grid audience-grid">${a.map(([t,d])=>`<article class="tile"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>`;
