@@ -14,7 +14,7 @@ const brandName=()=>{
  const variant=S.logoVariant||'h';
  const base=variant==='v'?38:variant==='m'?22:55;
  const width=base*(S.logoSize||100)/100;
- return `<div class="mock-logo"><img class="brand-logo logo-${variant}" src="${root}assets/logo/${variant==='v'?'logo-vertical-':variant==='m'?'logo-':'logo_name-'}${LOGO_COLOR()}.svg" alt="SONORA" style="width:${width}%"></div>`;
+ return `<div class="mock-logo align-${S.logoAlign||'center'}"><img class="brand-logo logo-${variant}" src="${root}assets/logo/${variant==='v'?'logo-vertical-':variant==='m'?'logo-':'logo_name-'}${LOGO_COLOR()}.svg" alt="SONORA" style="width:${width}%"></div>`;
 };
 const theme=()=>{const p=PAL[S.palette];return `--c0:${p[1]};--c1:${p[2]};--c2:${p[3]};--c3:${p[4]};--f:${S.font};--k:${S.size/100};--w:${S.weight}`};
 const mock=(kind,v,label='')=>`<div class="mock ${kind} v-${v}" style="${theme()}"><i class="rings"></i>${brandName()}<h3>${esc(S.slogan)}</h3><p>${label||'Инструменты и оборудование'}</p></div>`;
@@ -69,6 +69,10 @@ const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const tools=()=>`<b>Вариант логотипа</b>
 <div class="seg logo-variants" aria-label="Вариант логотипа">
 ${[['h','Горизонтальный'],['v','Вертикальный'],['m','Знак']].map(([v,n])=>`<button type="button" data-logo="${v}" aria-pressed="${(S.logoVariant||'h')===v}">${n}</button>`).join('')}
+</div>
+<b>Расположение логотипа</b>
+<div class="seg logo-align">
+${[['left','Слева'],['center','По центру'],['right','Справа']].map(([v,n])=>`<button type="button" data-logo-align="${v}" aria-pressed="${(S.logoAlign||'center')===v}">${n}</button>`).join('')}
 </div>
 <label>Размер логотипа
 <input type="range" min="50" max="150" step="5" data-in="logoSize" value="${S.logoSize||100}">
@@ -361,6 +365,15 @@ addEventListener('click',e=>{
    const live=$('#live');
    if(live)live.innerHTML=poster()+card();
  }
+   if(d.logoAlign){
+    S.logoAlign=d.logoAlign;
+    save();
+
+    $$('[data-logo-align]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.logoAlign===d.logoAlign)));
+
+    const live=$('#live');
+    if(live)live.innerHTML=poster()+card();
+  }
  if(d.logoColor){
   S.logoColor=d.logoColor;
   save();
