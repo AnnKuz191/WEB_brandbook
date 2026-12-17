@@ -12,9 +12,16 @@ const lg=(t='h',color=LOGO_COLOR())=>{
 };
 const brandName=()=>{
  const variant=S.logoVariant||'h';
- const base=variant==='v'?38:variant==='m'?22:55;
- const width=base*(S.logoSize||100)/100;
- return `<div class="mock-logo align-${S.logoAlign||'center'}"><img class="brand-logo logo-${variant}" src="${root}assets/logo/${variant==='v'?'logo-vertical-':variant==='m'?'logo-':'logo_name-'}${LOGO_COLOR()}.svg" alt="SONORA" style="width:${width}%"></div>`;
+ const width=(variant==='v'?38:variant==='m'?22:55)*(S.logoSize||100)/100;
+
+ if(variant==='m'){
+  return `<div class="mock-logo align-${S.logoAlign||'center'}"><img class="brand-logo logo-m" src="${root}assets/logo/logo-${LOGO_COLOR()}.svg" alt="${esc(S.name)}" style="width:${width}%"></div>`;
+ }
+
+ return `<div class="mock-logo logo-combination align-${S.logoAlign||'center'} ${variant==='v'?'logo-vertical':''}" style="--logo-width:${width}%">
+  <img class="brand-symbol" src="${root}assets/logo/logo-${LOGO_COLOR()}.svg" alt="">
+  <span class="brand-name">${esc(S.name)}</span>
+ </div>`;
 };
 const theme=()=>{const p=PAL[S.palette];return `--c0:${p[1]};--c1:${p[2]};--c2:${p[3]};--c3:${p[4]};--f:${S.font};--k:${S.size/100};--w:${S.weight}`};
 const mock=(kind,v,label='')=>`<div class="mock ${kind} v-${v}" style="${theme()}"><i class="rings"></i>${brandName()}<h3>${esc(S.slogan)}</h3><p>${label||'Инструменты и оборудование'}</p></div>`;
