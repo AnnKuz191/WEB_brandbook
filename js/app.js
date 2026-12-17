@@ -22,6 +22,27 @@ const sw=id=>`<div class="sw">${PAL[id].slice(1).map((h,i)=>`<button data-copy="
 const block=(t,h)=>`<section class="rv"><h2>${t}</h2>${h}</section>`;
 const list=a=>`<div class="grid audience-grid">${a.map(([t,d])=>`<article class="tile"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>`;
 
+function initScrollReveal(){
+ const items=$$('.rv, .hero, #toc h2, .pick, .rv .tile, .rv .lead, .rv table, .rv .stage, .rv .panel');
+ const io=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('in');
+    io.unobserve(entry.target);
+   }
+  });
+ },{
+  threshold:0.12,
+  rootMargin:'0px 0px -45px 0px'
+ });
+
+ items.forEach((el,index)=>{
+  el.classList.add('scroll-reveal');
+  el.style.setProperty('--reveal-delay',`${(index%6)*75}ms`);
+  io.observe(el);
+ });
+}
+
 const ICONS={
 'Гитары':'M12 12l8-8M18 2l4 4M12 9C8 9 9 12 6 12S2 17 5 20s8 1 8-2 3-2 2-6M6 16l3 3',
 'Барабаны':'M4 10c0-4 16-4 16 0s-16 4-16 0v7c0 4 16 4 16 0v-7M3 3l7 6M21 3l-7 6',
@@ -236,6 +257,7 @@ function render(){
   lucide.createIcons();
 }
   initStrings();
+  initScrollReveal();
   return;
  }
  const i=SEC.findIndex(s=>s[0]===page);
@@ -259,8 +281,7 @@ function render(){
    <span class="arrow-icon arrow-right" aria-hidden="true"></span>
   </a>
   </nav>`;
-  const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
- $$('.rv').forEach(e=>io.observe(e));
+ initScrollReveal();
  if($('#to'))test();
 }
 
