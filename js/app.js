@@ -240,16 +240,25 @@ function render(){
  }
  const i=SEC.findIndex(s=>s[0]===page);
  app.innerHTML=`<nav class="top">
- <a href="${root}index.html#toc">← Содержание</a>
+ <a href="${root}index.html#toc">
+   <span class="arrow-icon" aria-hidden="true"></span>
+   Содержание
+ </a>
  <a class="top-mark" href="${root}index.html">${lg('m')}</a>
  </nav>
  <h1>${SEC[i][1]}</h1>
  ${R[page]()}
  <nav class="pager">
- <a href="${href((i+7)%8)}">← ${SEC[(i+7)%8][1]}</a>
- <a href="${root}index.html#toc">Содержание</a>
- <a href="${href((i+1)%8)}">${SEC[(i+1)%8][1]} →</a>
- </nav>`;
+  <a href="${href((i+7)%8)}">
+   <span class="arrow-icon" aria-hidden="true"></span>
+   ${SEC[(i+7)%8][1]}
+  </a>
+  <a href="${root}index.html#toc">Содержание</a>
+  <a href="${href((i+1)%8)}">
+   ${SEC[(i+1)%8][1]}
+   <span class="arrow-icon arrow-right" aria-hidden="true"></span>
+  </a>
+ </nav>
  const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
  $$('.rv').forEach(e=>io.observe(e));
  if($('#to'))test();
