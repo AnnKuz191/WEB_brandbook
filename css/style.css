@@ -469,6 +469,7 @@ html{scroll-snap-type:y proximity}
   }
 }
 
+.base-grid .tile,
 .audience-grid .tile {
   border: 1px solid transparent;
   transition:
@@ -478,6 +479,7 @@ html{scroll-snap-type:y proximity}
     box-shadow 0.3s ease;
 }
 
+.base-grid .tile:hover,
 .audience-grid .tile:hover {
   transform: translateY(-5px);
   background: linear-gradient(145deg, #14A3A31A, #8C7BF61A);
