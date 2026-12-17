@@ -485,3 +485,35 @@ html{scroll-snap-type:y proximity}
   position: relative;
   z-index: 2;
 }
+
+
+.arrow-icon {
+  display: inline-block;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("../assets/strelka.svg") center / contain no-repeat;
+  mask: url("../assets/strelka.svg") center / contain no-repeat;
+  transition: transform 0.25s ease;
+}
+
+.arrow-right {
+  transform: scaleX(-1);
+}
+
+.top > a:first-child,
+.pager a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pager a:hover .arrow-icon,
+.top > a:first-child:hover .arrow-icon {
+  transform: translateX(-3px);
+}
+
+.pager a:hover .arrow-right {
+  transform: scaleX(-1) translateX(-3px);
+}
