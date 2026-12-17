@@ -691,3 +691,26 @@ html {
 .logo-variants button {
   min-height: 38px;
 }
+
+
+.mock-logo.align-left {
+  justify-content: flex-start;
+}
+
+.mock-logo.align-center {
+  justify-content: center;
+}
+
+.mock-logo.align-right {
+  justify-content: flex-end;
+}
+
+.logo-align {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.logo-align button {
+  min-height: 38px;
+}
