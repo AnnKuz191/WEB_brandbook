@@ -529,19 +529,15 @@ html {
 
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(65px) scale(0.975);
-  filter: blur(8px);
+  filter: blur(5px);
   transition:
-    opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.9s ease,
+    filter 0.9s ease;
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform, filter;
 }
 
 .scroll-reveal.in {
   opacity: 1;
-  transform: translateY(0) scale(1);
   filter: blur(0);
 }
 
@@ -549,7 +545,6 @@ html {
   .scroll-reveal,
   .scroll-reveal.in {
     opacity: 1;
-    transform: none;
     filter: none;
     transition: none;
   }
