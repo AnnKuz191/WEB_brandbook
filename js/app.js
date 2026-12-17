@@ -43,19 +43,19 @@ function initScrollReveal(){
  });
 }
 
-const ICONS={
-'Гитары':'M12 12l8-8M18 2l4 4M12 9C8 9 9 12 6 12S2 17 5 20s8 1 8-2 3-2 2-6M6 16l3 3',
-'Барабаны':'M4 10c0-4 16-4 16 0s-16 4-16 0v7c0 4 16 4 16 0v-7M3 3l7 6M21 3l-7 6',
-'Клавиши':'M3 6h18v12H3zM9 6v12M15 6v12M7.5 6v6h3V6M13.5 6v6h3V6',
-'Наушники':'M4 15v-3a8 8 0 0116 0v3M4 14h4v7H4zM16 14h4v7h-4z',
-'Микрофоны':'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v4M8 22h8',
-'Колонки':'M6 2h12v20H6zM12 11a4 4 0 100 8 4 4 0 000-8zM12 6h.01',
-'Медиаторы':'M12 22C7 16 3 11 4 7s5-4 8-4 7 0 8 4-3 9-8 15z',
-'Педали эффектов':'M5 3h14v18H5zM12 7a2 2 0 100 4 2 2 0 000-4zM8 17h8',
-'Микшер':'M4 3v18M10 3v18M16 3v18M22 3v18M2 8h4M8 15h4M14 6h4M20 17h4',
-'Эквалайзер':'M4 18V8M9 18V3M14 18V6M19 18V10M2 18h20',
-'Звук':'M3 12h3l3-7 4 14 3-10 2 3h3',
-'Струны':'M5 2v20M9 2v20M13 2v20M17 2v20M21 2v20'
+const ICONS = {
+  'Гитары': 'guitar-electric',
+  'Барабаны': 'drum',
+  'Клавиши': 'piano',
+  'Наушники': 'headphones',
+  'Микрофоны': 'mic',
+  'Колонки': 'speaker',
+  'Медиаторы': 'triangle',
+  'Педали эффектов': 'audio-waveform',
+  'Микшер': 'sliders-horizontal',
+  'Эквалайзер': 'audio-lines',
+  'Звук': 'activity',
+  'Струны': 'cable'
 };
 
 const svg=c=>`<svg viewBox="0 0 200 100" class="art" aria-hidden="true">${c}</svg>`;
@@ -125,7 +125,7 @@ block('Фон, текст и кнопки',`<div class="pair">${poster()}<div cl
 block('Все палитры',Object.keys(PAL).map(id=>`<h3>${PAL[id][0]}</h3>`+sw(id)).join('')),
 
 graphics:()=>block('Графика',`<div class="grid">${[['Звуковые волны',rep(6,i=>`<path d="M0 ${30+i*8}q25 -30 50 0t50 0 50 0 50 0"/>`)],['Эквалайзер',rep(24,i=>`<path class="eq" style="animation-delay:-${i*.17}s" d="M${8+i*8} 15v70"/>`)],['Ноты',rep(5,i=>`<text x="${15+i*38}" y="${40+(i%2)*35}">${'♪♫♩♬♪'[i]}</text>`)],['Гитарные струны',rep(6,i=>`<path style="stroke-width:${1+i*.4}" d="M0 ${15+i*14}H200"/>`)],['Ритмические линии',rep(30,i=>`<path d="M${5+i*6.5} ${i%4?38:20}V${i%4?62:80}"/>`)],['Геометрический паттерн',rep(18,i=>`<circle cx="${20+i%6*32}" cy="${18+(i/6|0)*32}" r="${5+i%3*4}"/>`)],['Форма звука',rep(8,i=>`<circle cx="100" cy="100" r="${12+i*12}"/>`)]].map(([n,c])=>`<figure class="tile">${svg(c)}<figcaption>${n}</figcaption></figure>`).join('')}</div>`)+
-block('Иконки: линия 1,5 px, скруглённые концы',`<div class="grid icons icon-grid">${Object.entries(ICONS).map(([n,d])=>`<figure class="tile"><svg viewBox="0 0 24 24"><path d="${d}"/></svg><figcaption>${n}</figcaption></figure>`).join('')}</div>`),
+block('Иконки: линия 1,5 px, скруглённые концы',`<div class="grid icons icon-grid">${Object.entries(ICONS).map(([n,icon])=>`<figure class="tile"><i data-lucide="${icon}" aria-hidden="true"></i><figcaption>${n}</figcaption></figure>`).join('')}</div>`),
 
 applications:()=>block('Рекламный постер',seg('poster',AB)+poster())+block('Карточка для соцсетей',seg('card',AB)+card())+
 block('Носители',`<div class="grid">${[['sign','Вывеска'],['box','Упаковка'],['bag','Фирменный пакет'],['badge','Бейдж сотрудника'],['biz','Визитка'],['sticker','Наклейки'],['pickm','Медиаторы'],['banner','Баннер'],['web','Сайт магазина']].map(([k,n])=>`<figure>${mock('item '+k,'a',k==='badge'?'Алекс, консультант':k==='biz'?'hello@sonora.example':'')}<figcaption>${n}</figcaption></figure>`).join('')}</div>`),
